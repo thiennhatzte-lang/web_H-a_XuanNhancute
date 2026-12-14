@@ -1,0 +1,639 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chinh Phục Môn Hóa Cùng Xuân Nhân - Ngân Hàng Đề Sở & Trường 2025-2026</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    colors: {
+                        chem: {
+                            50: '#f0fdfa',
+                            100: '#ccfbf1',
+                            200: '#99f6e4',
+                            500: '#14b8a6',
+                            600: '#0d9488',
+                            700: '#0f766e',
+                            800: '#115e59',
+                            900: '#042f2e',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #f1f5f9;
+            color: #0f172a;
+            -webkit-tap-highlight-color: transparent;
+        }
+        sub, sup {
+            font-size: 0.72em;
+            line-height: 0;
+            position: relative;
+            vertical-align: baseline;
+        }
+        sup { top: -0.46em; }
+        sub { bottom: -0.22em; }
+        
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: #f1f5f9; }
+        ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 9999px; }
+        ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+
+        .fade-in { animation: fadeIn 0.25s ease-out forwards; }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .chem-eq {
+            background: #f8fafc;
+            border-left: 3px solid #0d9488;
+            padding: 6px 12px;
+            border-radius: 0 8px 8px 0;
+            margin: 6px 0;
+            font-weight: 500;
+            color: #1e293b;
+            overflow-x: auto;
+        }
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+    <!-- ==================== HEADER CỐ ĐỊNH ==================== -->
+    <header class="sticky top-0 z-40 bg-gradient-to-r from-slate-900 via-blue-950 to-teal-900 text-white shadow-lg border-b border-teal-800/50">
+        <div class="max-w-7xl mx-auto px-3 sm:px-6 h-16 flex items-center justify-between gap-2">
+            <!-- Logo & Thương hiệu -->
+            <div class="flex items-center gap-2.5 sm:gap-3 min-w-0">
+                <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-teal-400 to-cyan-600 flex items-center justify-center shadow-md shrink-0">
+                    <svg class="w-6 h-6 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M9 3h6"/>
+                        <path d="M10 3v5.5L4.5 18a2 2 0 0 0 1.7 3h11.6a2 2 0 0 0 1.7-3L14 8.5V3"/>
+                        <path d="M6.5 14h11"/>
+                        <circle cx="10" cy="17.5" r="1" fill="currentColor"/>
+                        <circle cx="14.5" cy="16.5" r="0.8" fill="currentColor"/>
+                    </svg>
+                </div>
+                <div class="min-w-0">
+                    <div class="flex items-center gap-2">
+                        <h1 class="text-sm sm:text-lg font-extrabold tracking-tight truncate bg-clip-text text-transparent bg-gradient-to-r from-white to-teal-200">
+                            Chinh Phục Môn Hóa Cùng Xuân Nhân
+                        </h1>
+                        <span class="hidden xl:inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold bg-teal-500/20 text-teal-200 border border-teal-400/30">
+                            NGÂN HÀNG SỞ & TRƯỜNG 2025-2026
+                        </span>
+                    </div>
+                    <p id="currentExamSubtitle" class="text-[11px] sm:text-xs text-teal-300/90 truncate">
+                        Đề 01: THPT Chuyên Nguyễn Thị Minh Khai (TP. Cần Thơ - Lần 2, 2026)
+                    </p>
+                </div>
+            </div>
+
+            <!-- Thanh công cụ bên phải -->
+            <div class="flex items-center gap-2 sm:gap-3 shrink-0">
+                <!-- Nút Mở Modal Thêm Đề / Câu hỏi mới -->
+                <button onclick="openBuilderModal()" title="Thêm câu hỏi mới hoặc xuất/nhập đề JSON" class="bg-white/10 hover:bg-white/20 border border-white/20 text-teal-100 font-semibold text-xs px-2.5 sm:px-3.5 py-2 rounded-xl transition flex items-center gap-1.5 cursor-pointer">
+                    <i data-lucide="plus-circle" class="w-4 h-4 text-teal-300"></i>
+                    <span class="hidden sm:inline">Thêm câu hỏi / Đề mới</span>
+                    <span class="sm:hidden">Thêm câu</span>
+                </button>
+
+                <!-- Tiến độ trên desktop -->
+                <div class="hidden md:flex flex-col items-end">
+                    <div class="text-xs text-slate-300 font-medium">
+                        Hoàn thành: <span id="headerProgressText" class="text-teal-300 font-bold">0/22</span>
+                    </div>
+                    <div class="w-28 h-1.5 bg-slate-800 rounded-full overflow-hidden mt-1">
+                        <div id="headerProgressBar" class="h-full bg-gradient-to-r from-teal-400 to-cyan-400 transition-all duration-300" style="width: 0%"></div>
+                    </div>
+                </div>
+
+                <!-- Đồng hồ đếm ngược -->
+                <div id="timerBox" class="flex items-center gap-1.5 bg-slate-800/90 border border-slate-700 px-2.5 sm:px-3 py-1.5 rounded-xl font-mono text-xs sm:text-sm font-bold text-amber-300 shadow-inner">
+                    <i data-lucide="clock" class="w-4 h-4 text-teal-400 shrink-0"></i>
+                    <span id="timerDisplay">45:00</span>
+                </div>
+
+                <!-- Nút Nộp bài -->
+                <button id="submitBtn" onclick="openSubmitModal()" class="bg-gradient-to-r from-teal-500 to-emerald-600 hover:from-teal-400 hover:to-emerald-500 active:scale-95 text-white font-bold text-xs sm:text-sm px-3.5 sm:px-4 py-2 rounded-xl shadow-md transition flex items-center gap-1.5 cursor-pointer">
+                    <i data-lucide="send" class="w-4 h-4"></i>
+                    <span>Nộp bài</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- ==================== THANH CHỌN ĐỀ NHANH & SMART MIX ==================== -->
+    <div class="bg-white border-b border-slate-200 shadow-xs">
+        <div class="max-w-7xl mx-auto px-3 sm:px-6 py-2.5 flex flex-col gap-2">
+            <!-- Hàng chọn 5 bộ đề + Smart Mix + Kho câu tự thêm -->
+            <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1" id="examSelectorBar">
+                <!-- Render tự động bằng JS -->
+            </div>
+
+            <!-- Hàng thông tin cấu trúc & chọn thời gian -->
+            <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-600 pt-1 border-t border-slate-100">
+                <div class="flex flex-wrap items-center gap-2">
+                    <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-blue-50 text-blue-800 font-semibold border border-blue-200">
+                        <i data-lucide="layers" class="w-3.5 h-3.5"></i>
+                        Cấu trúc chuẩn GDPT 2018: 18 câu Phần I (4,5đ) + 4 câu Phần II Đ/S (4,0đ) = 8,5 điểm
+                    </span>
+                    <span id="bankStatsBadge" class="hidden sm:inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-teal-50 text-teal-800 font-medium border border-teal-200">
+                        Kho dữ liệu: 110 câu hỏi chuẩn Sở & Trường
+                    </span>
+                </div>
+
+                <div class="flex items-center gap-2 ml-auto">
+                    <label for="timeSelect" class="text-slate-500 hidden sm:inline">Thời gian:</label>
+                    <select id="timeSelect" onchange="changeExamDuration(this.value)" class="bg-slate-50 border border-slate-300 text-slate-700 text-xs font-semibold rounded-lg px-2 py-1 focus:outline-none focus:border-teal-500">
+                        <option value="45" selected>45 phút (Chuẩn đề Sở)</option>
+                        <option value="50">50 phút (Toàn đề thi)</option>
+                        <option value="30">30 phút (Luyện tốc độ)</option>
+                        <option value="0">Không giới hạn</option>
+                    </select>
+                    <button onclick="toggleMobilePalette()" class="lg:hidden bg-slate-100 hover:bg-slate-200 text-slate-800 font-semibold px-2.5 py-1 rounded-lg border border-slate-300 flex items-center gap-1">
+                        <i data-lucide="grid" class="w-3.5 h-3.5 text-teal-600"></i>
+                        <span>Bảng câu (<span id="mobileProgText">0/22</span>)</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== NỘI DUNG CHÍNH ==================== -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-3 sm:px-6 py-4 sm:py-6">
+
+        <!-- KHU VỰC BÁO CÁO KẾT QUẢ (HIỆN SAU KHI NỘP BÀI) -->
+        <section id="resultBanner" class="hidden mb-6 fade-in">
+            <div class="bg-white rounded-2xl shadow-md border border-slate-200 overflow-hidden">
+                <div class="bg-gradient-to-r from-blue-950 via-slate-900 to-teal-900 p-5 sm:p-7 text-white">
+                    <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+                        <div class="space-y-2 max-w-2xl">
+                            <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-teal-500/20 border border-teal-400/30 text-teal-200 text-xs font-semibold">
+                                <i data-lucide="award" class="w-4 h-4"></i>
+                                KẾT QUẢ CHẤM ĐIỂM CHUẨN BỘ GD&ĐT (THANG 8,5 ĐIỂM)
+                            </div>
+                            <h2 class="text-xl sm:text-2xl font-extrabold text-white" id="resultHeadline">
+                                Chúc mừng em đã hoàn thành bài thi!
+                            </h2>
+                            <p class="text-sm text-slate-200 leading-relaxed bg-white/5 p-3.5 rounded-xl border border-white/10" id="mentorFeedback">
+                            </p>
+                        </div>
+
+                        <!-- Thẻ điểm số -->
+                        <div class="flex flex-wrap sm:flex-nowrap items-center gap-3 sm:gap-4 shrink-0">
+                            <div class="bg-white/10 backdrop-blur-xs border border-white/20 rounded-2xl p-4 text-center min-w-[135px] flex-1">
+                                <div class="text-xs text-teal-200 uppercase font-semibold tracking-wider">Tổng điểm</div>
+                                <div class="text-3xl sm:text-4xl font-extrabold text-amber-300 mt-1 font-mono">
+                                    <span id="totalScoreDisplay">0.00</span><span class="text-lg text-slate-300">/8.5</span>
+                                </div>
+                                <div class="text-xs text-slate-300 mt-1">
+                                    Quy đổi thang 10: <strong id="scale10Display" class="text-white">0.00</strong> đ
+                                </div>
+                            </div>
+
+                            <div class="grid grid-cols-2 gap-2.5 text-xs min-w-[205px] flex-1">
+                                <div class="bg-slate-800/80 border border-slate-700 p-2.5 rounded-xl">
+                                    <div class="text-slate-400">Phần I (18 câu)</div>
+                                    <div class="text-sm font-bold text-emerald-400 mt-0.5"><span id="part1ScoreDisplay">0.00</span> / 4.50đ</div>
+                                    <div class="text-[11px] text-slate-300" id="part1CorrectCount">Đúng 0/18 câu</div>
+                                </div>
+                                <div class="bg-slate-800/80 border border-slate-700 p-2.5 rounded-xl">
+                                    <div class="text-slate-400">Phần II (4 câu)</div>
+                                    <div class="text-sm font-bold text-cyan-400 mt-0.5"><span id="part2ScoreDisplay">0.00</span> / 4.00đ</div>
+                                    <div class="text-[11px] text-slate-300" id="part2CorrectSubCount">Đúng 0/16 ý</div>
+                                </div>
+                                <div class="bg-slate-800/80 border border-slate-700 p-2.5 rounded-xl col-span-2 flex items-center justify-between">
+                                    <span class="text-slate-400">Thời gian làm bài:</span>
+                                    <span class="font-mono font-bold text-white" id="timeSpentDisplay">00:00</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Thanh công cụ sau khi nộp bài -->
+                <div class="p-4 bg-slate-50 border-t border-slate-200 flex flex-wrap items-center justify-between gap-3">
+                    <div class="flex flex-wrap items-center gap-2">
+                        <span class="text-xs font-semibold text-slate-500 uppercase tracking-wider mr-1">Lọc bài làm:</span>
+                        <button onclick="setFilterMode('all')" id="filter-all" class="filter-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-blue-900 text-white shadow-xs transition cursor-pointer">
+                            Tất cả (<span id="allCountBadge">22</span>)
+                        </button>
+                        <button onclick="setFilterMode('wrong')" id="filter-wrong" class="filter-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-white text-slate-700 border border-slate-300 hover:bg-rose-50 hover:text-rose-700 transition cursor-pointer">
+                            Chế độ Ôn tập câu sai (<span id="wrongCountBadge">0</span>)
+                        </button>
+                        <button onclick="setFilterMode('flagged')" id="filter-flagged" class="filter-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-white text-slate-700 border border-slate-300 hover:bg-amber-50 hover:text-amber-700 transition cursor-pointer">
+                            Đã đánh dấu cờ (<span id="flaggedCountBadge">0</span>)
+                        </button>
+                    </div>
+
+                    <div class="flex flex-wrap items-center gap-2">
+                        <button id="retryWrongBtn" onclick="startWrongPracticeMode()" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-gradient-to-r from-amber-500 to-orange-600 hover:from-amber-400 hover:to-orange-500 text-white shadow-sm flex items-center gap-1.5 transition cursor-pointer">
+                            <i data-lucide="rotate-ccw" class="w-4 h-4"></i>
+                            <span>Làm lại ngay các câu sai</span>
+                        </button>
+                        <button onclick="resetCurrentExam()" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white hover:bg-slate-100 text-slate-700 border border-slate-300 flex items-center gap-1.5 transition cursor-pointer">
+                            <i data-lucide="refresh-cw" class="w-4 h-4"></i>
+                            <span>Làm lại toàn đề</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- BANNER CHẾ ĐỘ LÀM LẠI CÁC CÂU SAI -->
+        <div id="practiceBanner" class="hidden mb-5 bg-amber-50 border-2 border-amber-300 rounded-2xl p-4 flex flex-wrap items-center justify-between gap-3 fade-in">
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-xl bg-amber-500 text-white flex items-center justify-center shrink-0">
+                    <i data-lucide="brain-circuit" class="w-5 h-5"></i>
+                </div>
+                <div>
+                    <h3 class="text-sm sm:text-base font-bold text-amber-950">Chế Độ Làm Lại Các Câu Chưa Trọn Điểm</h3>
+                    <p class="text-xs text-amber-800">Hãy chọn lại đáp án cho các câu bên dưới rồi nhấn <strong>"Kiểm tra câu này"</strong> để xem giải thích từng bước của Mentor Xuân Nhân!</p>
+                </div>
+            </div>
+            <button onclick="exitPracticeMode()" class="px-3.5 py-2 rounded-xl bg-white hover:bg-amber-100 text-amber-900 font-semibold text-xs border border-amber-300 transition cursor-pointer">
+                Quay lại bảng kết quả
+            </button>
+        </div>
+
+        <!-- BỐ CỤC 2 CỘT: DANH SÁCH CÂU HỎI & BẢNG ĐIỀU HƯỚNG -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+            
+            <!-- CỘT TRÁI: NỘI DUNG ĐỀ THI -->
+            <div class="lg:col-span-8 space-y-5" id="questionsContainer"></div>
+
+            <!-- CỘT PHẢI: BẢNG ĐIỀU HƯỚNG CÂU HỎI -->
+            <aside id="paletteSidebar" class="hidden lg:block lg:col-span-4 sticky top-20 space-y-4">
+                <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-4 sm:p-5">
+                    <div class="flex items-center justify-between pb-3 border-b border-slate-100">
+                        <h3 class="font-bold text-slate-800 flex items-center gap-2 text-sm sm:text-base">
+                            <i data-lucide="layout-grid" class="w-4 h-4 text-teal-600"></i>
+                            Bảng điều hướng câu hỏi
+                        </h3>
+                        <span class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-teal-50 text-teal-700 border border-teal-200" id="paletteSummaryBadge">
+                            0 / 22
+                        </span>
+                    </div>
+
+                    <!-- Chú thích -->
+                    <div class="grid grid-cols-2 gap-2 my-3 text-[11px] text-slate-600 bg-slate-50 p-2.5 rounded-xl border border-slate-100">
+                        <div class="flex items-center gap-1.5">
+                            <span class="w-3 h-3 rounded-xs bg-teal-600 inline-block"></span> Đã chọn đáp án
+                        </div>
+                        <div class="flex items-center gap-1.5">
+                            <span class="w-3 h-3 rounded-xs bg-white border border-slate-300 inline-block"></span> Chưa làm
+                        </div>
+                        <div class="flex items-center gap-1.5">
+                            <span class="w-3 h-3 rounded-xs bg-amber-400 inline-block"></span> Đánh dấu xem lại
+                        </div>
+                        <div class="flex items-center gap-1.5">
+                            <span class="w-3 h-3 rounded-xs bg-emerald-500 inline-block"></span> Đúng / <span class="w-3 h-3 rounded-xs bg-rose-500 inline-block"></span> Sai
+                        </div>
+                    </div>
+
+                    <!-- Lưới nút Phần I -->
+                    <div class="mt-3">
+                        <div class="text-xs font-bold text-slate-500 uppercase tracking-wider mb-2 flex justify-between">
+                            <span>Phần I: Trắc nghiệm</span>
+                            <span class="text-teal-700">0,25đ / câu</span>
+                        </div>
+                        <div id="palettePart1" class="grid grid-cols-6 gap-1.5"></div>
+                    </div>
+
+                    <!-- Lưới nút Phần II -->
+                    <div class="mt-4 pt-3 border-t border-slate-100">
+                        <div class="text-xs font-bold text-slate-500 uppercase tracking-wider mb-2 flex justify-between">
+                            <span>Phần II: Đúng / Sai</span>
+                            <span class="text-blue-800">Tối đa 1,0đ / câu</span>
+                        </div>
+                        <div id="palettePart2" class="grid grid-cols-4 gap-2"></div>
+                    </div>
+
+                    <!-- Quy tắc tính điểm Phần II -->
+                    <div class="mt-4 pt-3 border-t border-slate-100 text-[11px] text-slate-500 space-y-1">
+                        <div class="font-semibold text-slate-700">Quy tắc chấm điểm Phần II (Bộ GD&ĐT):</div>
+                        <div class="flex justify-between">
+                            <span>• Đúng 1 ý: <strong>0,10đ</strong></span>
+                            <span>• Đúng 2 ý: <strong>0,25đ</strong></span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span>• Đúng 3 ý: <strong>0,50đ</strong></span>
+                            <span>• Đúng 4 ý: <strong>1,00đ</strong></span>
+                        </div>
+                    </div>
+
+                    <button id="sidebarSubmitBtn" onclick="openSubmitModal()" class="mt-4 w-full py-2.5 rounded-xl bg-gradient-to-r from-blue-900 to-teal-700 hover:from-blue-800 hover:to-teal-600 text-white font-bold text-sm shadow-sm transition cursor-pointer">
+                        Nộp bài & Xem lời giải chi tiết
+                    </button>
+                </div>
+            </aside>
+        </div>
+    </main>
+
+    <!-- ==================== MODAL BẢNG CÂU HỎI MOBILE ==================== -->
+    <div id="mobilePaletteModal" class="fixed inset-0 z-50 hidden bg-slate-950/60 backdrop-blur-xs flex items-end sm:items-center justify-center p-0 sm:p-4">
+        <div class="bg-white w-full sm:max-w-md rounded-t-3xl sm:rounded-2xl p-5 shadow-2xl max-h-[85vh] overflow-y-auto">
+            <div class="flex items-center justify-between pb-3 border-b border-slate-200">
+                <h3 class="font-bold text-slate-900">Bảng điều hướng câu hỏi</h3>
+                <button onclick="toggleMobilePalette()" class="p-1.5 rounded-lg bg-slate-100 text-slate-600">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+            <div class="mt-3">
+                <div class="text-xs font-bold text-slate-500 mb-2">PHẦN I (Nhiều lựa chọn)</div>
+                <div id="mobilePalettePart1" class="grid grid-cols-6 gap-2"></div>
+            </div>
+            <div class="mt-4">
+                <div class="text-xs font-bold text-slate-500 mb-2">PHẦN II (Đúng / Sai)</div>
+                <div id="mobilePalettePart2" class="grid grid-cols-4 gap-2"></div>
+            </div>
+            <button onclick="toggleMobilePalette(); openSubmitModal();" class="mt-5 w-full py-3 rounded-xl bg-teal-600 text-white font-bold text-sm">
+                Nộp bài ngay
+            </button>
+        </div>
+    </div>
+
+    <!-- ==================== MODAL XÁC NHẬN NỘP BÀI ==================== -->
+    <div id="submitModal" class="fixed inset-0 z-50 hidden bg-slate-950/65 backdrop-blur-xs flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl border border-slate-200 fade-in">
+            <div class="w-12 h-12 rounded-2xl bg-teal-50 text-teal-600 flex items-center justify-center mb-4">
+                <i data-lucide="check-circle-2" class="w-7 h-7"></i>
+            </div>
+            <h3 class="text-lg font-extrabold text-slate-900">Xác nhận nộp bài thi?</h3>
+            <p id="submitModalMessage" class="text-sm text-slate-600 mt-2 leading-relaxed">
+                Bạn đã hoàn thành <strong class="text-teal-700">0/22</strong> câu hỏi.
+            </p>
+            <div class="mt-6 flex items-center justify-end gap-3">
+                <button onclick="closeSubmitModal()" class="px-4 py-2.5 rounded-xl text-sm font-semibold text-slate-700 bg-slate-100 hover:bg-slate-200 transition cursor-pointer">
+                    Tiếp tục làm bài
+                </button>
+                <button onclick="confirmSubmitExam()" class="px-5 py-2.5 rounded-xl text-sm font-bold text-white bg-gradient-to-r from-teal-600 to-emerald-600 hover:from-teal-500 hover:to-emerald-500 shadow-md transition cursor-pointer">
+                    Đồng ý nộp bài
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== MODAL CUSTOM EXAM BUILDER (THÊM CÂU HỎI / XUẤT NHẬP JSON) ==================== -->
+    <div id="builderModal" class="fixed inset-0 z-50 hidden bg-slate-950/70 backdrop-blur-xs flex items-center justify-center p-3 sm:p-4">
+        <div class="bg-white rounded-2xl max-w-2xl w-full shadow-2xl border border-slate-200 max-h-[90vh] flex flex-col overflow-hidden fade-in">
+            <!-- Header Modal -->
+            <div class="px-5 py-4 bg-gradient-to-r from-slate-900 to-teal-900 text-white flex items-center justify-between">
+                <div class="flex items-center gap-2.5">
+                    <i data-lucide="database-zap" class="w-5 h-5 text-teal-300"></i>
+                    <div>
+                        <h3 class="font-extrabold text-base">Trình Quản Lý & Thêm Câu Hỏi Mới (Xuân Nhân Builder)</h3>
+                        <p class="text-xs text-teal-200">Tự động lưu vào bộ nhớ trình duyệt • Hỗ trợ đưa vào kho Trộn Đề Thông Minh</p>
+                    </div>
+                </div>
+                <button onclick="closeBuilderModal()" class="p-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-white cursor-pointer">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+
+            <!-- Tabs bên trong Modal -->
+            <div class="px-5 pt-3 bg-slate-50 border-b border-slate-200 flex gap-2">
+                <button onclick="switchBuilderTab('form')" id="btab-form" class="px-3.5 py-2 rounded-t-xl text-xs font-bold bg-white text-teal-800 border-t border-x border-slate-200 cursor-pointer">
+                    + Nhập câu hỏi mới
+                </button>
+                <button onclick="switchBuilderTab('manage')" id="btab-manage" class="px-3.5 py-2 rounded-t-xl text-xs font-semibold text-slate-600 hover:text-slate-900 cursor-pointer">
+                    Kho câu tự thêm (<span id="customCountBadge">0</span>) & Sao lưu JSON
+                </button>
+            </div>
+
+            <!-- Nội dung Form nhập câu hỏi -->
+            <div id="builderTabForm" class="p-5 overflow-y-auto space-y-4 text-sm">
+                <div id="builderToast" class="hidden p-3 rounded-xl bg-emerald-50 border border-emerald-300 text-emerald-800 text-xs font-semibold"></div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">Dạng câu hỏi</label>
+                        <select id="newQType" onchange="toggleBuilderTypeFields()" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs font-semibold bg-white focus:border-teal-500 focus:outline-none">
+                            <option value="mcq">Phần I: Trắc nghiệm nhiều lựa chọn (A, B, C, D)</option>
+                            <option value="tf">Phần II: Trắc nghiệm Đúng / Sai (4 ý a, b, c, d)</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">Nguồn đề / Chuyên đề</label>
+                        <input id="newQTopic" type="text" placeholder="VD: Sở Hà Nội 2026 • Ester - Lipid" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs focus:border-teal-500 focus:outline-none">
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">Nội dung câu hỏi (Hỗ trợ thẻ &lt;sub&gt;, &lt;sup&gt;)</label>
+                    <textarea id="newQText" rows="3" placeholder="Nhập nội dung câu hỏi hóa học tại đây... Ví dụ: Thủy phân ester CH<sub>3</sub>COOC<sub>2</sub>H<sub>5</sub> thu được..." class="w-full rounded-xl border border-slate-300 p-3 text-xs focus:border-teal-500 focus:outline-none"></textarea>
+                </div>
+
+                <!-- Khu vực nhập 4 đáp án A, B, C, D (Phần I) -->
+                <div id="builderMcqFields" class="space-y-2.5 bg-slate-50 p-3.5 rounded-xl border border-slate-200">
+                    <div class="text-xs font-bold text-slate-700">Nhập 4 phương án và chọn đáp án đúng:</div>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                        <div class="flex items-center gap-2">
+                            <input type="radio" name="newMcqCorrect" value="A" checked class="accent-teal-600 w-4 h-4">
+                            <span class="font-bold text-xs">A.</span>
+                            <input id="newOptA" type="text" placeholder="Phương án A" class="flex-1 rounded-lg border border-slate-300 px-2.5 py-1.5 text-xs bg-white">
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <input type="radio" name="newMcqCorrect" value="B" class="accent-teal-600 w-4 h-4">
+                            <span class="font-bold text-xs">B.</span>
+                            <input id="newOptB" type="text" placeholder="Phương án B" class="flex-1 rounded-lg border border-slate-300 px-2.5 py-1.5 text-xs bg-white">
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <input type="radio" name="newMcqCorrect" value="C" class="accent-teal-600 w-4 h-4">
+                            <span class="font-bold text-xs">C.</span>
+                            <input id="newOptC" type="text" placeholder="Phương án C" class="flex-1 rounded-lg border border-slate-300 px-2.5 py-1.5 text-xs bg-white">
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <input type="radio" name="newMcqCorrect" value="D" class="accent-teal-600 w-4 h-4">
+                            <span class="font-bold text-xs">D.</span>
+                            <input id="newOptD" type="text" placeholder="Phương án D" class="flex-1 rounded-lg border border-slate-300 px-2.5 py-1.5 text-xs bg-white">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Khu vực nhập 4 ý Đúng/Sai (Phần II) -->
+                <div id="builderTfFields" class="hidden space-y-2.5 bg-slate-50 p-3.5 rounded-xl border border-slate-200">
+                    <div class="text-xs font-bold text-slate-700">Nhập 4 mệnh đề a, b, c, d và tích chọn mệnh đề ĐÚNG:</div>
+                    <div class="space-y-2">
+                        <div class="flex items-center gap-2">
+                            <span class="font-bold text-xs w-5">a)</span>
+                            <input id="newTfA" type="text" placeholder="Nội dung ý a)..." class="flex-1 rounded-lg border border-slate-300 px-2.5 py-1.5 text-xs bg-white">
+                            <label class="flex items-center gap-1 text-xs font-semibold text-teal-700 cursor-pointer"><input id="newTfACorrect" type="checkbox" checked class="accent-teal-600"> Đúng</label>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <span class="font-bold text-xs w-5">b)</span>
+                            <input id="newTfB" type="text" placeholder="Nội dung ý b)..." class="flex-1 rounded-lg border border-slate-300 px-2.5 py-1.5 text-xs bg-white">
+                            <label class="flex items-center gap-1 text-xs font-semibold text-teal-700 cursor-pointer"><input id="newTfBCorrect" type="checkbox" class="accent-teal-600"> Đúng</label>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <span class="font-bold text-xs w-5">c)</span>
+                            <input id="newTfC" type="text" placeholder="Nội dung ý c)..." class="flex-1 rounded-lg border border-slate-300 px-2.5 py-1.5 text-xs bg-white">
+                            <label class="flex items-center gap-1 text-xs font-semibold text-teal-700 cursor-pointer"><input id="newTfCCorrect" type="checkbox" checked class="accent-teal-600"> Đúng</label>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <span class="font-bold text-xs w-5">d)</span>
+                            <input id="newTfD" type="text" placeholder="Nội dung ý d)..." class="flex-1 rounded-lg border border-slate-300 px-2.5 py-1.5 text-xs bg-white">
+                            <label class="flex items-center gap-1 text-xs font-semibold text-teal-700 cursor-pointer"><input id="newTfDCorrect" type="checkbox" class="accent-teal-600"> Đúng</label>
+                        </div>
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">Lời giải chi tiết từng bước (Mentor Xuân Nhân)</label>
+                    <textarea id="newQExplanation" rows="3" placeholder="Giải thích phương trình phản ứng, công thức tính toán hoặc bẫy lý thuyết..." class="w-full rounded-xl border border-slate-300 p-3 text-xs focus:border-teal-500 focus:outline-none"></textarea>
+                </div>
+
+                <div class="flex justify-end gap-2 pt-2">
+                    <button type="button" onclick="saveNewCustomQuestion()" class="px-5 py-2.5 rounded-xl bg-teal-600 hover:bg-teal-500 text-white font-bold text-xs shadow-sm flex items-center gap-1.5 cursor-pointer">
+                        <i data-lucide="save" class="w-4 h-4"></i>
+                        <span>Lưu vào Kho Đề & Smart Mix</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Tab Quản lý & Xuất/Nhập JSON -->
+            <div id="builderTabManage" class="hidden p-5 overflow-y-auto space-y-4 text-xs">
+                <div class="flex flex-wrap items-center justify-between gap-2 bg-blue-50 p-3.5 rounded-xl border border-blue-200">
+                    <div>
+                        <div class="font-bold text-blue-950">Sao lưu & Chia sẻ Ngân hàng câu hỏi tự thêm</div>
+                        <div class="text-blue-800 mt-0.5">Xuất tệp JSON để gửi cho học sinh hoặc nhập tệp JSON từ máy khác.</div>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <button onclick="exportCustomJSON()" class="px-3 py-2 rounded-lg bg-blue-900 text-white font-bold flex items-center gap-1 cursor-pointer">
+                            <i data-lucide="download" class="w-3.5 h-3.5"></i> Xuất JSON
+                        </button>
+                        <label class="px-3 py-2 rounded-lg bg-white border border-blue-300 text-blue-900 font-bold flex items-center gap-1 cursor-pointer hover:bg-blue-100">
+                            <i data-lucide="upload" class="w-3.5 h-3.5"></i> Nhập JSON
+                            <input type="file" accept=".json" onchange="importCustomJSON(event)" class="hidden">
+                        </label>
+                    </div>
+                </div>
+
+                <div id="customQuestionsList" class="space-y-2 max-h-64 overflow-y-auto">
+                    <!-- Danh sách câu tự thêm -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== FOOTER ==================== -->
+    <footer class="bg-slate-900 text-slate-400 text-xs py-5 mt-12 border-t border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-3">
+            <div class="flex items-center gap-2 text-slate-200 font-semibold">
+                <span class="w-2.5 h-2.5 rounded-full bg-teal-400"></span>
+                <span>Chinh Phục Môn Hóa Cùng Xuân Nhân • Nền Tảng Luyện Thi THPT Quốc Gia</span>
+            </div>
+            <p class="text-center sm:text-right">
+                Tổng hợp chuẩn xác từ Đề thi thử các Sở & Trường Chuyên năm 2025–2026 (Cấu trúc GDPT 2018).
+            </p>
+        </div>
+    </footer>
+
+    <!-- ==================== DỮ LIỆU & LOGIC ỨNG DỤNG ==================== -->
+    <script>
+        // =========================================================================
+        // 1. THƯ VIỆN HÌNH VẼ MINH HỌA SVG & ĐỒ THỊ THÍ NGHIỆM TRỰC QUAN
+        // =========================================================================
+        const SVG_LIB = {
+            // Sơ đồ Pin điện hóa tổng quát (Al-Pb, Zn-Cu, Cu-Sn)
+            galvanicCell: (anodeMetal, cathodeMetal, anodeIon, cathodeIon, saltBridge = 'KNO<sub>3</sub>') => `
+                <div class="my-3.5 p-3.5 bg-gradient-to-b from-slate-50 to-blue-50/40 border border-slate-200 rounded-xl flex flex-col items-center">
+                    <svg viewBox="0 0 540 215" class="w-full max-w-xl h-auto">
+                        <polyline points="130,65 130,25 245,25" fill="none" stroke="#334155" stroke-width="2.5"/>
+                        <polyline points="295,25 410,25 410,65" fill="none" stroke="#334155" stroke-width="2.5"/>
+                        <circle cx="270" cy="25" r="20" fill="#ffffff" stroke="#0f172a" stroke-width="2.5"/>
+                        <text x="270" y="30" font-size="14" font-weight="800" fill="#0f766e" text-anchor="middle">V</text>
+                        <line x1="165" y1="15" x2="225" y2="15" stroke="#e11d48" stroke-width="2" marker-end="url(#eArrow)"/>
+                        <text x="195" y="11" font-size="11" font-weight="700" fill="#e11d48" text-anchor="middle">e⁻ di chuyển</text>
+
+                        <!-- Anode -->
+                        <rect x="65" y="85" width="130" height="110" rx="6" fill="#e0f2fe" fill-opacity="0.7" stroke="#0284c7" stroke-width="2"/>
+                        <rect x="115" y="55" width="30" height="105" rx="3" fill="#94a3b8" stroke="#475569" stroke-width="2"/>
+                        <text x="130" y="112" font-size="13" font-weight="800" fill="#0f172a" text-anchor="middle">${anodeMetal}</text>
+                        <text x="130" y="182" font-size="11" font-weight="700" fill="#0369a1" text-anchor="middle">dd ${anodeIon} 1M</text>
+                        <rect x="65" y="198" width="130" height="15" rx="4" fill="#fee2e2"/>
+                        <text x="130" y="209" font-size="10" font-weight="700" fill="#be123c" text-anchor="middle">Anode (-) • Oxi hóa</text>
+
+                        <!-- Cathode -->
+                        <rect x="345" y="85" width="130" height="110" rx="6" fill="#f1f5f9" fill-opacity="0.85" stroke="#475569" stroke-width="2"/>
+                        <rect x="395" y="55" width="30" height="105" rx="3" fill="#b45309" stroke="#78350f" stroke-width="2"/>
+                        <text x="410" y="112" font-size="13" font-weight="800" fill="#ffffff" text-anchor="middle">${cathodeMetal}</text>
+                        <text x="410" y="182" font-size="11" font-weight="700" fill="#1e293b" text-anchor="middle">dd ${cathodeIon} 1M</text>
+                        <rect x="345" y="198" width="130" height="15" rx="4" fill="#dcfce7"/>
+                        <text x="410" y="209" font-size="10" font-weight="700" fill="#15803d" text-anchor="middle">Cathode (+) • Khử</text>
+
+                        <!-- Cầu muối -->
+                        <path d="M 170 128 L 170 72 Q 170 58 184 58 L 356 58 Q 370 58 370 72 L 370 128" fill="none" stroke="#f59e0b" stroke-width="14" stroke-linecap="round" opacity="0.35"/>
+                        <path d="M 170 128 L 170 72 Q 170 58 184 58 L 356 58 Q 370 58 370 72 L 370 128" fill="none" stroke="#d97706" stroke-width="2"/>
+                        <text x="270" y="62" font-size="11" font-weight="800" fill="#92400e" text-anchor="middle">Cầu muối KNO<tspan dy="2" font-size="8">3</tspan></text>
+                        <text x="215" y="75" font-size="10" font-weight="700" fill="#b45309">← NO<tspan dy="2" font-size="8">3</tspan><tspan dy="-4" font-size="8">-</tspan></text>
+                        <text x="325" y="75" font-size="10" font-weight="700" fill="#b45309">K<tspan dy="-3" font-size="8">+</tspan><tspan dy="3"> →</tspan></text>
+
+                        <defs>
+                            <marker id="eArrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+                                <path d="M 0 1 L 10 5 L 0 9 z" fill="#e11d48"/>
+                            </marker>
+                        </defs>
+                    </svg>
+                    <span class="text-[11px] text-slate-500 mt-1">Sơ đồ pin điện hóa ${anodeMetal} – ${cathodeMetal} ở điều kiện chuẩn (25 °C)</span>
+                </div>
+            `,
+
+            // Bộ dụng cụ chưng cất Ethyl acetate & Phễu chiết (Đề Ninh Bình)
+            esterDistillation: `
+                <div class="my-3.5 p-3.5 bg-slate-50 border border-slate-200 rounded-xl flex flex-col items-center">
+                    <svg viewBox="0 0 560 225" class="w-full max-w-xl h-auto">
+                        <!-- Đèn cồn & Bình cầu chưng cất -->
+                        <rect x="65" y="185" width="50" height="22" rx="4" fill="#cbd5e1" stroke="#475569" stroke-width="1.5"/>
+                        <path d="M 85 185 Q 90 168 95 185" fill="#f97316"/>
+                        <circle cx="90" cy="142" r="32" fill="#fef3c7" stroke="#0284c7" stroke-width="2"/>
+                        <rect x="82" y="75" width="16" height="36" fill="#ffffff" stroke="#0284c7" stroke-width="2"/>
+                        <!-- Nhiệt kế -->
+                        <line x1="90" y1="45" x2="90" y2="128" stroke="#e11d48" stroke-width="2.5"/>
+                        <circle cx="90" cy="130" r="4" fill="#e11d48"/>
+                        <text x="52" y="65" font-size="10" font-weight="700" fill="#be123c">Nhiệt kế</text>
+                        <text x="90" y="148" font-size="9" font-weight="700" fill="#92400e" text-anchor="middle">CH<tspan dy="2" font-size="7">3</tspan><tspan dy="-2">COOH +</tspan></text>
+                        <text x="90" y="160" font-size="9" font-weight="700" fill="#92400e" text-anchor="middle">C<tspan dy="2" font-size="7">2</tspan><tspan dy="-2">H</tspan><tspan dy="2" font-size="7">5</tspan><tspan dy="-2">OH/H</tspan><tspan dy="2" font-size="7">2</tspan><tspan dy="-2">SO</tspan><tspan dy="2" font-size="7">4</tspan></text>
+
+                        <!-- Ống sinh hàn nghiêng -->
+                        <line x1="98" y1="88" x2="295" y2="145" stroke="#0284c7" stroke-width="4"/>
+                        <rect x="130" y="88" width="140" height="24" rx="6" transform="rotate(16 130 88)" fill="#bae6fd" fill-opacity="0.6" stroke="#0284c7" stroke-width="1.8"/>
+                        <!-- Đầu nước vào (1) ở thấp, nước ra (2) ở cao -->
+                        <line x1="252" y1="145" x2="245" y2="172" stroke="#0284c7" stroke-width="2"/>
+                        <text x="245" y="185" font-size="11" font-weight="800" fill="#0369a1" text-anchor="middle">Nước vào (1)</text>
+                        <line x1="145" y1="92" x2="152" y2="66" stroke="#0284c7" stroke-width="2"/>
+                        <text x="152" y="60" font-size="11" font-weight="800" fill="#0369a1" text-anchor="middle">Nước ra (2)</text>
+
+                        <!-- Bình hứng -->
+                        <path d="M 300 140 L 285 195 L 335 195 L 320 140 Z" fill="#e0f2fe" stroke="#0284c7" stroke-width="2"/>
+                        <text x="310" y="210" font-size="10" font-weight="700" fill="#0f172a" text-anchor="middle">Bình hứng sản phẩm</text>
+
+                        <!-- Phễu chiết tách lớp bên phải -->
+                        <text x="465" y="30" font-size="11" font-weight="800" fill="#0f766e" text-anchor="middle">Phễu chiết tách lớp</text>
+                        <path d="M 435 45 L 495 45 L 472 135 L 458 135 Z" fill="#ffffff" stroke="#334155" stroke-width="2"/>
+                        <!-- Lớp trên: Ester (nhẹ hơn) -->
+                        <path d="M 438 58 L 492 58 L 485 86 L 445 86 Z" fill="#fef08a"/>
+                        <text x="465" y="76" font-size="10" font-weight="800" fill="#854d0e" text-anchor="middle">Lớp X (Ester)</text>
+                        <!-- Lớp dưới: Nước + muối bão hòa -->
+                        <path d="M 445 86 L 485 86 L 472 135 L 458 135 Z" fill="#bae6fd"/>
+                        <text x="465" y="112" font-size="10" font-weight="700" fill="#0369a1" text-anchor="middle">Lớp Y (dd NaCl)</text>
+                        <!-- Khóa phễu chiết -->
+                        <line x1="465" y1="135" x2="465" y2="175" stroke="#334155" stroke-
